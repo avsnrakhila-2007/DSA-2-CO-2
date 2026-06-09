@@ -1,0 +1,58 @@
+public class Main {
+
+    static class Node {
+        int sum;
+        Node left, right;
+
+        Node(int sum) {
+            this.sum = sum;
+        }
+
+        Node(Node left, Node right) {
+            this.left = left;
+            this.right = right;
+            this.sum = (left != null ? left.sum : 0)
+                    + (right != null ? right.sum : 0);
+        }
+    }
+
+    static Node build(int[] arr, int l, int r) {
+        if (l == r)
+            return new Node(arr[l]);
+
+        int mid = (l + r) / 2;
+
+        Node left = build(arr, l, mid);
+        Node right = build(arr, mid + 1, r);
+
+        return new Node(left, right);
+    }
+
+    static void printTree(Node node, int l, int r) {
+        if (node == null)
+            return;
+
+        System.out.println("Range [" + (l + 1) + ".." + (r + 1) + "] = " + node.sum);
+
+        if (l == r)
+            return;
+
+        int mid = (l + r) / 2;
+
+        printTree(node.left, l, mid);
+        printTree(node.right, mid + 1, r);
+    }
+
+    public static void main(String[] args) {
+
+        int[] viewers = {
+                1200, 1800, 1500, 1000,
+                2100, 1700, 1300, 900
+        };
+
+        Node root = build(viewers, 0, viewers.length - 1);
+
+        System.out.println("Version V0:");
+        printTree(root, 0, viewers.length - 1);
+    }
+}
